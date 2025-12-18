@@ -16,8 +16,10 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en">
-      <body className={`${inter.className} min-h-screen bg-[#0f172a] text-slate-100`}>
-        {children}
+      <body className={inter.className}>
+        <div id="root" className="min-h-screen bg-[#0f172a] text-slate-100">
+          {children}
+        </div>
       </body>
     </html>
   );

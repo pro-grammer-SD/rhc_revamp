@@ -1,4 +1,6 @@
-import React from 'react';
+'use client';
+
+import React, { useEffect, useState } from 'react';
 
 export const GlassCard = ({ children, className = "" }: { children: React.ReactNode; className?: string }) => (
   <div className={`backdrop-blur-xl bg-white/10 border border-white/20 shadow-2xl rounded-2xl p-6 transition-all duration-300 ${className}`}>
@@ -67,13 +69,20 @@ export const Skeleton = ({ className = "" }: { className?: string }) => (
   <div className={`animate-pulse bg-white/5 rounded ${className}`} />
 );
 
-export const ChartSkeleton = () => (
-  <div className="w-full h-full flex items-end gap-2 p-4">
-    {[1,2,3,4,5,6,7].map(i => (
-      <div key={i} className="flex-1 bg-white/5 rounded-t-sm" style={{ height: `${20 + (i * 10) % 60}%` }} />
-    ))}
-  </div>
-);
+export const ChartSkeleton = () => {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => setMounted(true), []);
+  
+  if (!mounted) return <div className="w-full h-full bg-white/5 animate-pulse rounded" />;
+
+  return (
+    <div className="w-full h-full flex items-end gap-2 p-4">
+      {[1,2,3,4,5,6,7].map(i => (
+        <div key={i} className="flex-1 bg-white/5 rounded-t-sm" style={{ height: `${20 + (i * 10) % 60}%` }} />
+      ))}
+    </div>
+  );
+};
 
 export const CardSkeleton = () => (
   <GlassCard className="h-24 flex items-center justify-between">
