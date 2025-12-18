@@ -1,4 +1,6 @@
-import React, { useState } from 'react';
+'use client';
+
+import React, { useState, useEffect } from 'react';
 import { BarChart3, Users, GitCompare, Shield, BookOpen } from 'lucide-react';
 import Stats from './components/Stats';
 import Teams from './components/Teams';
@@ -6,9 +8,17 @@ import Comparison from './components/Comparison';
 import Admin from './components/Admin';
 import Rules from './components/Rules';
 import { ViewState } from './types';
+import { Loader } from './components/ui/GlassComponents';
 
 const App = () => {
   const [view, setView] = useState<ViewState>('STATS');
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  if (!mounted) return <div className="min-h-screen flex items-center justify-center"><Loader /></div>;
 
   const navItems = [
     { id: 'STATS', label: 'Stats', icon: BarChart3 },

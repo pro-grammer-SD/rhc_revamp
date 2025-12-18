@@ -70,7 +70,7 @@ export const Skeleton = ({ className = "" }: { className?: string }) => (
 export const ChartSkeleton = () => (
   <div className="w-full h-full flex items-end gap-2 p-4">
     {[1,2,3,4,5,6,7].map(i => (
-      <div key={i} className="flex-1 bg-white/5 rounded-t-sm" style={{ height: `${Math.random() * 60 + 20}%` }} />
+      <div key={i} className="flex-1 bg-white/5 rounded-t-sm" style={{ height: `${20 + (i * 10) % 60}%` }} />
     ))}
   </div>
 );
